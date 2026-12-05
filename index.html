@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+
+    <script>
+        // ALTERAR O TÍTULO DA PÁGINA
+        document.title = "Guia Universitário";
+
+        // MODIFICAR O CSS DO BODY
+        document.body.style.margin = "0";
+        document.body.style.fontFamily = "Arial, sans-serif";
+        document.body.style.backgroundColor = "#EAF2F8";
+
+        // CRIAR O HEADER
+        const cabecalho = document.createElement("header");
+        cabecalho.style.backgroundColor = "#153B62";
+        cabecalho.style.color = "white";
+        cabecalho.style.padding = "25px";
+        cabecalho.style.textAlign = "center";
+        document.body.appendChild(cabecalho);
+
+        // CRIAR O TÍTULO DO HEADER
+        const tituloHeader = document.createElement("h1");
+        tituloHeader.textContent = "Guia Universitário";
+        cabecalho.appendChild(tituloHeader);
+        
+        // CRIAR O MENU
+        const navegacao = document.createElement("nav");
+        navegacao.style.backgroundColor = "#D5E3F0";
+        navegacao.style.padding = "15px";
+        navegacao.style.textAlign = "center";
+        document.body.appendChild(navegacao);
+
+        // CRIAR OS LINKS DO MENU
+        const nomesLinks = ["Início", "Universidades", "Dicas"];
+        const destinosLinks = ["#inicio", "#universidades", "#dicas"];
+        
+        nomesLinks.forEach(function(nome, indice) {
+            const link = document.createElement("a");
+            link.textContent = nome;
+            link.href = destinosLinks[indice];
+
+            link.style.textDecoration = "none";
+            link.style.color = "#153B62";
+            link.style.fontSize = "16px";
+            link.style.fontWeight = "bold";
+            link.style.margin = "0 15px";
+
+            navegacao.appendChild(link);
+        });
+        
+        // CRIAR O MAIN
+        const principal = document.createElement("main");
+        principal.id = "conteudo";
+        principal.style.backgroundColor = "#EAF2F8";
+        principal.style.padding = "30px";
+        principal.style.textAlign = "center";
+        principal.style.minHeight = "400px";
+        principal.style.boxSizing = "border-box";
+        document.body.appendChild(principal);
+
+        // CRIAR O SUBTÍTULO
+        const subtitulo = document.createElement("h2");
+        subtitulo.id = "inicio";
+        subtitulo.textContent = "Descubra as universidades do Paraná";
+        subtitulo.style.color = "#153B62";
+        subtitulo.style.fontSize = "24px";
+        subtitulo.style.marginBottom = "15px";
+        subtitulo.style.textAlign = "center";
+        principal.appendChild(subtitulo);
+        
+
+        // CRIAR O PARÁGRAFO DE APRESENTAÇÃO
+        const paragrafo1 = document.createElement("p");
+        paragrafo1.textContent = "O Paraná conta com instituições de ensino superior reconhecidas pela qualidade do ensino e pela produção científica.";
+        paragrafo1.style.color = "#444";
+        paragrafo1.style.fontSize = "16px";
+        paragrafo1.style.maxWidth = "750px";
+        paragrafo1.style.margin = "0 auto 20px";
+        paragrafo1.style.lineHeight = "1.6";
+        principal.appendChild(paragrafo1);
+
+        // CRIAR A IMAGEM
+        const imagem = document.createElement("img");
+        imagem.src = "https://uploads.onecompiler.io/44qrrc5qp/45b5rwx7x/UFPR-Image-2018-05-06-at-22.45.34-2.jpeg";
+        imagem.alt = "Imagem do Prédio universitário da UFPR";
+        imagem.style.width = "80%";
+        imagem.style.maxWidth = "650px";
+        imagem.style.height = "280px";
+        imagem.style.objectFit = "cover";
+        imagem.style.borderRadius = "8px";
+        imagem.style.display = "block";
+        imagem.style.margin = "25px auto";
+        
+        principal.appendChild(imagem);
+
+        // CRIAR O TÍTULO DA SEÇÃO
+        const tituloLista = document.createElement("h2");      
+        tituloLista.id = "universidades";
+        tituloLista.textContent = "Universidades do Paraná";
+        tituloLista.style.color = "#153B62";
+        tituloLista.style.fontSize = "25px";
+        tituloLista.style.marginTop = "35px";
+        tituloLista.style.marginBottom = "10px";
+        principal.appendChild(tituloLista);
+
+        // CRIAR A DESCRIÇÃO DA SEÇÃO
+        const descricao = document.createElement("p");
+        descricao.textContent ="Confira cinco instituições de ensino superior localizadas no estado do Paraná e conheça algumas das opções disponíveis para quem deseja ingressar na universidade.";       
+        descricao.style.color = "#444";
+        descricao.style.fontSize = "16px";
+        descricao.style.marginBottom = "25px";
+        descricao.style.maxWidth = "750px";
+        descricao.style.margin = "0 auto 25px";
+        descricao.style.lineHeight = "1.6";
+        principal.appendChild(descricao);
+
+        // CRIAR A LISTA ORDENADA
+        const lista = document.createElement("ol");
+        lista.style.listStylePosition = "inside";
+        lista.style.textAlign = "left";
+        lista.style.maxWidth = "750px";
+        lista.style.margin = "20px auto";
+        lista.style.padding = "0";
+        
+        // CRIAR OS NOMES DAS UNIVERSIDADES
+        const universidades = [
+        "UFPR – Universidade Federal do Paraná",
+        "UEM – Universidade Estadual de Maringá",
+        "UEL – Universidade Estadual de Londrina",
+        "PUCPR – Pontifícia Universidade Católica do Paraná",
+        "UTFPR – Universidade Tecnológica Federal do Paraná"
+        ];
+        
+        // PERCORRER A LISTA E CRIAR OS ITENS
+        universidades.forEach(function(nome) {    
+        const item = document.createElement("li");
+        item.textContent = nome;
+        item.style.backgroundColor = "white";
+        item.style.color = "#333";
+        item.style.fontSize = "16px";
+        item.style.padding = "18px";
+        item.style.marginBottom = "10px";
+        item.style.borderRadius = "6px";
+        lista.appendChild(item);       
+        });
+
+        // ADICIONAR A LISTA AO MAIN
+        principal.appendChild(lista);
+
+        // CRIAR O SEGUNDO PARÁGRAFO
+        const paragrafo2 = document.createElement("p");
+        paragrafo2.id = "dicas";
+        paragrafo2.textContent ="Antes de escolher uma universidade, é importante conhecer seus cursos, sua localização e as oportunidades oferecidas.";
+        paragrafo2.style.fontSize = "16px";
+        paragrafo2.style.color = "#34495E";
+        paragrafo2.style.maxWidth = "750px";
+        paragrafo2.style.margin = "20px auto";
+        principal.appendChild(paragrafo2);
+
+        // CRIAR O FOOTER
+        const rodape = document.createElement("footer");
+        rodape.style.backgroundColor = "#153B62";
+        rodape.style.color = "white";
+        rodape.style.padding = "20px";
+        rodape.style.textAlign = "center";
+        document.body.appendChild(rodape);
+        
+        // CRIAR OS BLOCOS DO RODAPÉ
+        const textosFooter = [
+            "Guia Universitário – Paraná",
+            "Conheça diferentes instituições de ensino superior.",
+            "Informação para ajudar na sua escolha acadêmica."
+        ];
+        
+        textosFooter.forEach(function(texto) {
+            const bloco = document.createElement("div");
+            bloco.className = "bloco-footer";
+
+            const paragrafo = document.createElement("p");
+            paragrafo.textContent = texto;
+
+            bloco.style.backgroundColor = "#DCEAF5";
+            bloco.style.color = "#153B62";
+            bloco.style.padding = "15px";
+            bloco.style.margin = "10px";
+            bloco.style.borderRadius = "6px";
+
+            bloco.appendChild(paragrafo);
+            rodape.appendChild(bloco);
+        });
+
+    </script>
+
+</body>
+</html>
