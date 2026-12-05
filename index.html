@@ -1,202 +1,396 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal ENEM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      background-color: #F0F5FA;
+      color: #26384A;
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 16px;
+    }
+
+    header {
+      background-color: #153B62;
+      padding: 25px;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+
+    header h1 {
+      color: #ffffff;
+      font-size: 32px;
+      margin: 0;
+    }
+
+
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 35px;
+    }
+
+    nav a:focus-visible,
+    .botao:focus-visible {
+      outline: 3px solid #A9D2F0;
+      outline-offset: 4px;
+    }
+
+
+    nav a {
+      color: #FFFFFF;
+      font-size: 16px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #A9D2F0;
+    }
+
+    .apresentacao {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-around;
+      align-items: center;
+      gap: 40px;
+      margin: 60px auto;
+      padding: 20px;
+      max-width: 1200px;
+    }
+
+
+    .apresentacao .texto {
+      width: 45%;
+      text-align: center;
+    }
+
+
+    .apresentacao h2 {
+      color: #153B62;
+      font-size: 32px;
+    }
+
+
+    .apresentacao .imagem-principal {
+      width: 45%;
+    }
+
+
+    img {
+      max-width: 100%;
+      border: none;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+
+    /* Ao passar o mouse, a imagem aumenta. */
+    img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(21, 59, 98, 0.2);
+    }
+
+
+    .botao {
+      display: inline-block;
+      background-color: #153B62;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 25px;
+      font-weight: bold;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .botao:hover {
+      background-color: #2D6A9F;
+      transform: translateY(-3px);
+    }
+
+    .conteudo {
+      background-color: #EAF2F8;
+      color: #26384A;
+      margin-top: 40px;
+      padding: 40px 25px;
+    }
+
+
+    .conteudo h2 {
+      text-align: center;
+      margin: 20px 0 35px;
+      font-size: 32px;
+      color: #153B62;
+    }
+
+
+    .cartoes {
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: row;
+      justify-content: center;
+      align-items: stretch;
+      gap: 30px;
+      padding: 15px 20px 40px;
+    }
+
+
+    .cartao {
+      width: 28%;
+      min-width: 240px;
+      box-sizing: border-box;
+      background-color: #FFFFFF;
+      color: #26384A;
+      text-align: center;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(21, 59, 98, 0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cartao:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(21, 59, 98, 0.2);
+    }
+
+    .cartao h3 {
+      color: #153B62;
+      font-size: 21px;
+    }
+
+
+    .cartao img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+    }
+
+
+    .dicas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #FFFFFF;
+      color: #26384A;
+      padding: 35px;
+      margin: 50px auto;
+      max-width: 900px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(21, 59, 98, 0.12);
+    }
+
+
+    .dicas h2 {
+      font-size: 30px;
+      color: #153B62;
+      text-align: center;
+    }
+
+
+    .dicas ul {
+      width: 80%;
+      padding-left: 25px;
+      line-height: 2;
+    }
+
+
+    footer {
+      background-color: #153B62;
+      color: #FFFFFF;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer p {
+      margin: 5px;
+    }
+
+    .footer-final {
+      color: #DCEAF5;
+      font-size: 13px;
+    }
+
+    .sobre {
+      background-color: #FFFFFF;
+      color: #26384A;
+      padding: 35px;
+      margin: 50px auto;
+      max-width: 900px;
+      border-radius: 12px;
+      text-align: center;
+      line-height: 1.8;
+      box-shadow: 0 4px 15px rgba(21, 59, 98, 0.12);
+      box-sizing: border-box;
+    }
+
+    .sobre h2 {
+      color: #153B62;
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .apresentacao {
+        flex-direction: column;
+      }
+
+      .apresentacao .texto,
+      .apresentacao .imagem-principal {
+        width: 100%;
+      }
+
+      .cartao {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .sobre,
+      .dicas {
+        margin: 30px 15px;
+        padding: 25px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <header>
+    <h1>MEGA ENEM</h1>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#conteudos">Matérias</a>
+      <a href="#sobre">Sobre o ENEM</a>
+      <a href="#dicas">Dicas</a>
+    </nav>
+  </header>
 
-    <script>
-        // ALTERAR O TÍTULO DA PÁGINA
-        document.title = "Guia Universitário";
 
-        // MODIFICAR O CSS DO BODY
-        document.body.style.margin = "0";
-        document.body.style.fontFamily = "Arial, sans-serif";
-        document.body.style.backgroundColor = "#EAF2F8";
+  <main>
+    <section class="apresentacao" id="inicio">
+      <div class="texto">
+        <h2>Prepare-se para o ENEM!</h2>
+        <p>O Exame Nacional do Ensino Médio avalia conhecimentos desenvolvidos ao longo da educação básica.</p>
+        <p>Organize seus estudos, revise os conteúdos e pratique com questões de diferentes áreas.</p>
+        <a class="botao" href="#conteudos">VER MATÉRIAS</a>
+      </div>
 
-        // CRIAR O HEADER
-        const cabecalho = document.createElement("header");
-        cabecalho.style.backgroundColor = "#153B62";
-        cabecalho.style.color = "white";
-        cabecalho.style.padding = "25px";
-        cabecalho.style.textAlign = "center";
-        document.body.appendChild(cabecalho);
 
-        // CRIAR O TÍTULO DO HEADER
-        const tituloHeader = document.createElement("h1");
-        tituloHeader.textContent = "Guia Universitário";
-        cabecalho.appendChild(tituloHeader);
-        
-        // CRIAR O MENU
-        const navegacao = document.createElement("nav");
-        navegacao.style.backgroundColor = "#D5E3F0";
-        navegacao.style.padding = "15px";
-        navegacao.style.textAlign = "center";
-        document.body.appendChild(navegacao);
+      <div class="imagem-principal">
+        <img src="https://uploads.onecompiler.io/44qrrc5qp/1796480292027/istockphoto-1264296727-612x612.jpg" alt="Estudante se preparando para o ENEM com livros e cadernos.">
+      </div>
+    </section>
 
-        // CRIAR OS LINKS DO MENU
-        const nomesLinks = ["Início", "Universidades", "Dicas"];
-        const destinosLinks = ["#inicio", "#universidades", "#dicas"];
-        
-        nomesLinks.forEach(function(nome, indice) {
-            const link = document.createElement("a");
-            link.textContent = nome;
-            link.href = destinosLinks[indice];
 
-            link.style.textDecoration = "none";
-            link.style.color = "#153B62";
-            link.style.fontSize = "16px";
-            link.style.fontWeight = "bold";
-            link.style.margin = "0 15px";
+    <section class="conteudo" id="conteudos">
+      <h2>Áreas para estudar</h2>
+      <div class="cartoes">
+        <article class="cartao">
+          <img src="https://uploads.onecompiler.io/44qrrc5qp/1796480690636/2150171385.jpg" alt="Imagem de uma pessoa escrevendo uma redação em um caderno.">
+          <h3>Redação</h3>
+          <p>Produza textos dissertativo-argumentativos, desenvolva argumentos consistentes e pratique propostas de
+            intervenção que respeitem os direitos humanos.</p>
+        </article>
 
-            navegacao.appendChild(link);
-        });
-        
-        // CRIAR O MAIN
-        const principal = document.createElement("main");
-        principal.id = "conteudo";
-        principal.style.backgroundColor = "#EAF2F8";
-        principal.style.padding = "30px";
-        principal.style.textAlign = "center";
-        principal.style.minHeight = "400px";
-        principal.style.boxSizing = "border-box";
-        document.body.appendChild(principal);
 
-        // CRIAR O SUBTÍTULO
-        const subtitulo = document.createElement("h2");
-        subtitulo.id = "inicio";
-        subtitulo.textContent = "Descubra as universidades do Paraná";
-        subtitulo.style.color = "#153B62";
-        subtitulo.style.fontSize = "24px";
-        subtitulo.style.marginBottom = "15px";
-        subtitulo.style.textAlign = "center";
-        principal.appendChild(subtitulo);
-        
+        <article class="cartao">
+          <img src="https://uploads.onecompiler.io/44qrrc5qp/1796480684413/photo-1456513080510-7bf3a84b82f8.avif" alt="Imagem de livros abertos utilizados para leitura e estudos.">
+          <h3>Linguagens</h3>
+          <p>Estude interpretação de textos, Língua Portuguesa, Literatura, Inglês ou Espanhol, Artes e Educação Física.
+          </p>
+        </article>
 
-        // CRIAR O PARÁGRAFO DE APRESENTAÇÃO
-        const paragrafo1 = document.createElement("p");
-        paragrafo1.textContent = "O Paraná conta com instituições de ensino superior reconhecidas pela qualidade do ensino e pela produção científica.";
-        paragrafo1.style.color = "#444";
-        paragrafo1.style.fontSize = "16px";
-        paragrafo1.style.maxWidth = "750px";
-        paragrafo1.style.margin = "0 auto 20px";
-        paragrafo1.style.lineHeight = "1.6";
-        principal.appendChild(paragrafo1);
+        <article class="cartao">
+          <img src="https://uploads.onecompiler.io/44qrrc5qp/1796480958949/bc3bassula-e-mapa.jpg" alt="Ilustração de mapa de navegação antigo com bússola e corda.">
+          <h3>Ciências Humanas</h3>
+          <p>Revise História, Geografia, Filosofia e Sociologia.</p>
+        </article>
 
-        // CRIAR A IMAGEM
-        const imagem = document.createElement("img");
-        imagem.src = "https://uploads.onecompiler.io/44qrrc5qp/45b5rwx7x/UFPR-Image-2018-05-06-at-22.45.34-2.jpeg";
-        imagem.alt = "Imagem do Prédio universitário da UFPR";
-        imagem.style.width = "80%";
-        imagem.style.maxWidth = "650px";
-        imagem.style.height = "280px";
-        imagem.style.objectFit = "cover";
-        imagem.style.borderRadius = "8px";
-        imagem.style.display = "block";
-        imagem.style.margin = "25px auto";
-        
-        principal.appendChild(imagem);
+        <article class="cartao">
+          <img src="https://uploads.onecompiler.io/44qrrc5qp/1796481205738/images%20(1).jpg" alt="Imagem de um caderno com cálculos matemáticos.">
+          <h3>Matemática</h3>
+          <p>Revise porcentagem, funções, geometria, estatística e resolução de problemas.</p>
+        </article>
 
-        // CRIAR O TÍTULO DA SEÇÃO
-        const tituloLista = document.createElement("h2");      
-        tituloLista.id = "universidades";
-        tituloLista.textContent = "Universidades do Paraná";
-        tituloLista.style.color = "#153B62";
-        tituloLista.style.fontSize = "25px";
-        tituloLista.style.marginTop = "35px";
-        tituloLista.style.marginBottom = "10px";
-        principal.appendChild(tituloLista);
 
-        // CRIAR A DESCRIÇÃO DA SEÇÃO
-        const descricao = document.createElement("p");
-        descricao.textContent ="Confira cinco instituições de ensino superior localizadas no estado do Paraná e conheça algumas das opções disponíveis para quem deseja ingressar na universidade.";       
-        descricao.style.color = "#444";
-        descricao.style.fontSize = "16px";
-        descricao.style.marginBottom = "25px";
-        descricao.style.maxWidth = "750px";
-        descricao.style.margin = "0 auto 25px";
-        descricao.style.lineHeight = "1.6";
-        principal.appendChild(descricao);
+        <article class="cartao">
+          <img src="https://uploads.onecompiler.io/44qrrc5qp/1796481196077/vidraria-laboratorio-comprar-04.webp" alt="Imagem de materiais de laboratório utilizados em experimentos científicos.">
+          <h3>Ciências da Natureza</h3>
+          <p>Estude temas de Biologia, Física e Química presentes no cotidiano.</p>
+        </article>
+      </div>
+    </section>
 
-        // CRIAR A LISTA ORDENADA
-        const lista = document.createElement("ol");
-        lista.style.listStylePosition = "inside";
-        lista.style.textAlign = "left";
-        lista.style.maxWidth = "750px";
-        lista.style.margin = "20px auto";
-        lista.style.padding = "0";
-        
-        // CRIAR OS NOMES DAS UNIVERSIDADES
-        const universidades = [
-        "UFPR – Universidade Federal do Paraná",
-        "UEM – Universidade Estadual de Maringá",
-        "UEL – Universidade Estadual de Londrina",
-        "PUCPR – Pontifícia Universidade Católica do Paraná",
-        "UTFPR – Universidade Tecnológica Federal do Paraná"
-        ];
-        
-        // PERCORRER A LISTA E CRIAR OS ITENS
-        universidades.forEach(function(nome) {    
-        const item = document.createElement("li");
-        item.textContent = nome;
-        item.style.backgroundColor = "white";
-        item.style.color = "#333";
-        item.style.fontSize = "16px";
-        item.style.padding = "18px";
-        item.style.marginBottom = "10px";
-        item.style.borderRadius = "6px";
-        lista.appendChild(item);       
-        });
+    <section class="sobre" id="sobre">
+      <h2>Como funciona o ENEM?</h2>
 
-        // ADICIONAR A LISTA AO MAIN
-        principal.appendChild(lista);
+      <p>O Exame Nacional do Ensino Médio (ENEM) é uma avaliação que permite aos participantes utilizar suas notas em
+        processos de ingresso no ensino superior, conforme as regras de cada programa.</p>
 
-        // CRIAR O SEGUNDO PARÁGRAFO
-        const paragrafo2 = document.createElement("p");
-        paragrafo2.id = "dicas";
-        paragrafo2.textContent ="Antes de escolher uma universidade, é importante conhecer seus cursos, sua localização e as oportunidades oferecidas.";
-        paragrafo2.style.fontSize = "16px";
-        paragrafo2.style.color = "#34495E";
-        paragrafo2.style.maxWidth = "750px";
-        paragrafo2.style.margin = "20px auto";
-        principal.appendChild(paragrafo2);
+      <p>O exame é aplicado em dois dias e possui 180 questões objetivas, divididas em quatro áreas do conhecimento,
+        além de uma redação.</p>
 
-        // CRIAR O FOOTER
-        const rodape = document.createElement("footer");
-        rodape.style.backgroundColor = "#153B62";
-        rodape.style.color = "white";
-        rodape.style.padding = "20px";
-        rodape.style.textAlign = "center";
-        document.body.appendChild(rodape);
-        
-        // CRIAR OS BLOCOS DO RODAPÉ
-        const textosFooter = [
-            "Guia Universitário – Paraná",
-            "Conheça diferentes instituições de ensino superior.",
-            "Informação para ajudar na sua escolha acadêmica."
-        ];
-        
-        textosFooter.forEach(function(texto) {
-            const bloco = document.createElement("div");
-            bloco.className = "bloco-footer";
+      <p>No primeiro dia, são realizadas as provas de Linguagens, Ciências Humanas e Redação. No segundo dia, são
+        aplicadas as provas de Ciências da Natureza e Matemática.</p>
 
-            const paragrafo = document.createElement("p");
-            paragrafo.textContent = texto;
+      <p>Cada área possui 45 questões objetivas.</p>
 
-            bloco.style.backgroundColor = "#DCEAF5";
-            bloco.style.color = "#153B62";
-            bloco.style.padding = "15px";
-            bloco.style.margin = "10px";
-            bloco.style.borderRadius = "6px";
+    </section>
 
-            bloco.appendChild(paragrafo);
-            rodape.appendChild(bloco);
-        });
 
-    </script>
+
+    <section class="dicas" id="dicas">
+      <h2>Dicas de estudo</h2>
+      <ul>
+        <li>Monte um cronograma semanal de estudos.</li>
+        <li>Resolva provas anteriores do ENEM.</li>
+        <li>Reserve tempo para praticar a redação.</li>
+        <li>Faça pausas e cuide do descanso.</li>
+      </ul>
+    </section>
+  </main>
+
+
+  <footer>
+    <p><strong>Portal ENEM</strong></p>
+    <div class="footer-final">
+      <p>Projeto acadêmico de Programação Front-End | 2026</p>
+    </div>
+  </footer>
 
 </body>
+
 </html>
